@@ -4,6 +4,13 @@
 }
 
 <div class="row justify-content-center">
+    <div class="page-header">
+        <a asp-action="Index" asp-controller="Home"
+           class="btn btn-gradient-danger btn-rounded btn-fw">
+            <i class="mdi mdi-arrow-left"></i>
+            Ir al Inicio
+        </a>
+    </div>
     <div class="col-md-6 grid-margin stretch-card">
         <div class="card bg-gradient-info card-img-holder text-white">
             <div class="card-body">
@@ -32,22 +39,12 @@
                         <input asp-for="Peso" type="text" class="form-control form-control-xl" placeholder="Peso">
                     </div>
 
-@*                     <div class="form-group">
-                        <label>Cliente</label>
-                        <select asp-for="IdCliente" asp-items="ViewBag.IdCliente" class="form-select">
-                            <option value="">Seleccione un cliente</option>
-                        </select>
-                    </div> *@
                     <div class="form-group">
                         <label>Cliente</label>
-
-                        <select asp-for="IdCliente" class="form-select cliente-select">
+                        <select asp-for="IdCliente" asp-items="Model.Clientes" class="form-select cliente-select">
                             <option value="">Seleccione un cliente</option>
-                            <option value="1">María Rodríguez - maria@gmail.com</option>
-                            <option value="2">Carlos Jiménez - carlos@gmail.com</option>
-                            <option value="3">Fernanda Torres - fernanda@gmail.com</option>
-                            <option value="4">Luis Mora - luis@gmail.com</option>
                         </select>
+                        <span asp-validation-for="IdCliente" class="text-warning"></span>
                     </div>
 
                     <button type="submit" class="btn btn-gradient-danger btn-rounded btn-fw me-2">Procesar</button>

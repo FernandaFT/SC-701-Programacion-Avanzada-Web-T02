@@ -4,12 +4,20 @@
 }
 
 <div class="row justify-content-center">
+    <div class="page-header">
+        <a asp-action="Index" asp-controller="Home"
+           class="btn btn-gradient-danger btn-rounded btn-fw">
+            <i class="mdi mdi-arrow-left"></i>
+            Ir al Inicio
+        </a>
+    </div>
     <div class="col-md-6 grid-margin stretch-card">
         <div class="card bg-gradient-primary card-img-holder text-white">
             <div class="card-body">
 
                 <img src="~/image/circle.svg" class="card-img-absolute" alt="circle-image" />
                 <h4 class="card-title text-center text-white">Registro Cliente</h4>
+
                 <form id="RegistroCliente" asp-action="RegistroCliente" asp-controller="Home" method="post">
 
                     <div class="form-group">
