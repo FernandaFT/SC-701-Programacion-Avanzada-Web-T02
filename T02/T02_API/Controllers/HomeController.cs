@@ -22,8 +22,12 @@ namespace T02_API.Controllers
                 parameters.Add("@Nombre", model.Nombre);
                 parameters.Add("@Correo", model.Correo);
 
-            var response = context.Execute("spRegistrarCliente", parameters);
-            return Ok(response);
+            var response = context.ExecuteScalar<int>("spRegistrarCliente",parameters);
+
+            if (response == 1)
+                return Ok(response);
+
+            return BadRequest("Cédula repetida, intente otra.");
         }
 
         [HttpPost("RegistroMascotaAPI")]
@@ -38,8 +42,12 @@ namespace T02_API.Controllers
             parameters.Add("@Peso", model.Peso);
             parameters.Add("@IdCliente", model.IdCliente);
 
-            var response = context.Execute("spRegistrarMascota", parameters);
-            return Ok(response);
+            var response = context.ExecuteScalar<int>("spRegistrarMascota", parameters);
+
+            if (response == 1)
+                return Ok(response);
+
+            return BadRequest("No se pueden registrar más de 2 mascotas de la misma especie.");
         }
 
         [HttpGet("ConsultarClientesAPI")]

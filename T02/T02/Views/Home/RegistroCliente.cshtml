@@ -18,6 +18,20 @@
                 <img src="~/image/circle.svg" class="card-img-absolute" alt="circle-image" />
                 <h4 class="card-title text-center text-white">Registro Cliente</h4>
 
+                @if (TempData["Mensaje"] != null)
+                {
+                    <div class="alert alert-@TempData["TipoMensaje"] text-center" role="alert">
+                        @TempData["Mensaje"]
+                    </div>
+                }
+
+                @if (ViewBag.Mensaje != null)
+                {
+                    <div class="alert alert-@ViewBag.TipoMensaje text-center" role="alert">
+                        @ViewBag.Mensaje
+                    </div>
+                }
+
                 <form id="RegistroCliente" asp-action="RegistroCliente" asp-controller="Home" method="post">
 
                     <div class="form-group">

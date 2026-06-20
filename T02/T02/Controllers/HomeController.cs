@@ -26,8 +26,20 @@ namespace T02.Controllers
         {
             using var client = _http.CreateClient();  
             var url = _config["Valores:UrlAPI"] + "Home/RegistroClienteAPI";
-            var response = client.PostAsJsonAsync(url, model).Result;   
-            return View();
+            var response = client.PostAsJsonAsync(url, model).Result;
+
+            if (response.IsSuccessStatusCode)
+            {
+                TempData["Mensaje"] = "Se registró correctamente.";
+                TempData["TipoMensaje"] = "success";
+
+                return RedirectToAction("Index", "Home");
+            }
+
+            TempData["Mensaje"] = "Cédula repetida, intente otra.";
+            TempData["TipoMensaje"] = "danger";
+
+            return RedirectToAction("RegistroCliente");
         }
         #endregion
 
@@ -55,7 +67,19 @@ namespace T02.Controllers
             using var client = _http.CreateClient();
             var url = _config["Valores:UrlAPI"] + "Home/RegistroMascotaAPI";
             var response = client.PostAsJsonAsync(url, model).Result;
-            return View();
+
+            if (response.IsSuccessStatusCode)
+            {
+                TempData["Mensaje"] = "Mascota registrada correctamente.";
+                TempData["TipoMensaje"] = "success";
+
+                return RedirectToAction("Consultar", "Home");
+            }
+
+            TempData["Mensaje"] = "No se pueden registrar más de 2 mascotas de la misma especie.";
+            TempData["TipoMensaje"] = "danger";
+
+            return RedirectToAction("RegistroMascota");
         }
 
         private List<SelectListItem> ObtenerClientes()

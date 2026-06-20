@@ -17,6 +17,14 @@
 
                 <img src="~/image/circle.svg" class="card-img-absolute" alt="circle-image" />
                 <h4 class="card-title text-center text-white">Registro Mascota</h4>
+
+                @if (TempData["Mensaje"] != null)
+                {
+                    <div class="alert alert-@TempData["TipoMensaje"] text-center" role="alert">
+                        @TempData["Mensaje"]
+                    </div>
+                }
+
                 <form id="RegistroMascota" asp-action="RegistroMascota" asp-controller="Home" method="post">
 
                     <div class="form-group">
