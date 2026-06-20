@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="T02/T02.csproj" />
+  <Project Path="T02_API/T02_API.csproj" />
+</Solution>

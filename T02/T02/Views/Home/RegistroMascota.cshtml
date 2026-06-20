@@ -1,0 +1,60 @@
+﻿@model MascotaModel
+@{
+    Layout = "_LayoutExterno";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6 grid-margin stretch-card">
+        <div class="card bg-gradient-info card-img-holder text-white">
+            <div class="card-body">
+
+                <img src="~/image/circle.svg" class="card-img-absolute" alt="circle-image" />
+                <h4 class="card-title text-center text-white">Registro Mascota</h4>
+                <form id="RegistroMascota" asp-action="RegistroMascota" asp-controller="Home" method="post">
+
+                    <div class="form-group">
+                        <label>Nombre</label>
+                        <input asp-for="Nombre" type="text" class="form-control form-control-xl" placeholder="Nombre">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Especia</label>
+                        <input asp-for="Especie" type="text" class="form-control form-control-xl" placeholder="Especie">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Raza</label>
+                        <input asp-for="Raza" type="text" class="form-control form-control-xl" placeholder="Raza">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Peso</label>
+                        <input asp-for="Peso" type="text" class="form-control form-control-xl" placeholder="Peso">
+                    </div>
+
+@*                     <div class="form-group">
+                        <label>Cliente</label>
+                        <select asp-for="IdCliente" asp-items="ViewBag.IdCliente" class="form-select">
+                            <option value="">Seleccione un cliente</option>
+                        </select>
+                    </div> *@
+                    <div class="form-group">
+                        <label>Cliente</label>
+
+                        <select asp-for="IdCliente" class="form-select cliente-select">
+                            <option value="">Seleccione un cliente</option>
+                            <option value="1">María Rodríguez - maria@gmail.com</option>
+                            <option value="2">Carlos Jiménez - carlos@gmail.com</option>
+                            <option value="3">Fernanda Torres - fernanda@gmail.com</option>
+                            <option value="4">Luis Mora - luis@gmail.com</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-gradient-danger btn-rounded btn-fw me-2">Procesar</button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+<script src="~/js/registrarm.js"></script>
